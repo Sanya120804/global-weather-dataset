@@ -1,10 +1,4 @@
-
-# ============================================================
-# GLOBAL WEATHER DATASET - EXPLORATORY DATA ANALYSIS
-# ============================================================
-
 # 1. IMPORT LIBRARIES
-
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,7 +6,6 @@ from pathlib import Path
 
 
 # 2. SET PROJECT PATHS
-
 PROJECT_FOLDER = Path(__file__).resolve().parent
 DATA_FILE = PROJECT_FOLDER / "GlobalWeather_Analytical.csv"
 GRAPHS_FOLDER = PROJECT_FOLDER / "Graphs"
@@ -21,7 +14,6 @@ GRAPHS_FOLDER.mkdir(exist_ok=True)
 
 
 # 3. LOAD DATASET
-
 df = pd.read_csv(DATA_FILE)
 
 df["last_updated"] = pd.to_datetime(df["last_updated"])
@@ -36,16 +28,11 @@ print("Locations:", df["location_name"].nunique())
 
 
 # HELPER FUNCTION TO SAVE GRAPHS
-
 def save_graph(filename):
     plt.tight_layout()
     plt.savefig(GRAPHS_FOLDER / filename, dpi=300, bbox_inches="tight")
     plt.close()
 
-
-# ============================================================
-# 4. DESCRIPTIVE STATISTICS
-# ============================================================
 
 print("\nDESCRIPTIVE STATISTICS")
 
@@ -74,10 +61,7 @@ print("\nWEATHER VARIABLES SUMMARY")
 print(weather_summary)
 
 
-# ============================================================
-# 5. HISTOGRAMS
-# ============================================================
-
+# HISTOGRAMS
 histogram_columns = [
     "temperature_celsius",
     "humidity",
@@ -97,10 +81,7 @@ for column in histogram_columns:
     save_graph(f"Histogram_{column}.png")
 
 
-# ============================================================
-# 6. BOXPLOTS
-# ============================================================
-
+# BOXPLOTS
 boxplot_columns = [
     "temperature_celsius",
     "humidity",
@@ -119,10 +100,8 @@ for column in boxplot_columns:
     save_graph(f"Boxplot_{column}.png")
 
 
-# ============================================================
-# 7. CORRELATION MATRIX
-# ============================================================
 
+# CORRELATION MATRIX
 correlation_columns = [
     "temperature_celsius",
     "feels_like_celsius",
@@ -183,11 +162,7 @@ plt.title("Weather Variables Correlation Matrix")
 
 save_graph("Correlation_Heatmap.png")
 
-
-# ============================================================
-# 8. COUNTRY-WISE TEMPERATURE ANALYSIS
-# ============================================================
-
+#  COUNTRY-WISE TEMPERATURE ANALYSIS
 country_temperature = (
     df.groupby("country")["temperature_celsius"]
     .mean()
@@ -203,7 +178,6 @@ top_10_cold = country_temperature.tail(10)
 
 
 # TOP 10 HOTTEST COUNTRIES
-
 plt.figure(figsize=(11, 6))
 
 top_10_hot.sort_values().plot(kind="barh")
@@ -228,10 +202,7 @@ plt.ylabel("Country")
 save_graph("Top_10_Coldest_Countries.png")
 
 
-# ============================================================
-# 9. MONTHLY WEATHER TREND ANALYSIS
-# ============================================================
-
+#  MONTHLY WEATHER TREND ANALYSIS
 monthly_variables = {
     "temperature_celsius": "Temperature",
     "humidity": "Humidity",
@@ -283,10 +254,7 @@ monthly_table.to_csv(
 )
 
 
-# ============================================================
-# 10. TEMPERATURE AND HUMIDITY COMPARISON
-# ============================================================
-
+#  TEMPERATURE AND HUMIDITY COMPARISON
 monthly_weather = df.groupby("month").agg(
     avg_temperature=("temperature_celsius", "mean"),
     avg_humidity=("humidity", "mean")
@@ -320,11 +288,7 @@ plt.grid(alpha=0.3)
 
 save_graph("Monthly_Temperature_Humidity.png")
 
-
-# ============================================================
-# 11. SCATTER PLOTS
-# ============================================================
-
+#  SCATTER PLOTS
 scatter_plots = [
     ("temperature_celsius", "humidity",
      "Temperature vs Humidity"),
@@ -358,11 +322,7 @@ for x_column, y_column, title in scatter_plots:
 
     save_graph(filename)
 
-
-# ============================================================
-# 12. TOP 10 COUNTRY COMPARISONS
-# ============================================================
-
+# TOP 10 COUNTRY COMPARISONS
 country_variables = {
     "humidity": "Highest Average Humidity",
     "wind_kph": "Highest Average Wind Speed",
@@ -398,10 +358,8 @@ for column, title in country_variables.items():
     save_graph(filename)
 
 
-# ============================================================
-# 13. LOCATION-WISE TEMPERATURE ANALYSIS
-# ============================================================
 
+# LOCATION-WISE TEMPERATURE ANALYSIS
 location_stats = (
     df.groupby(["country", "location_name"])
     .agg(
@@ -471,10 +429,7 @@ plt.gca().invert_yaxis()
 save_graph("Top_10_Coldest_Locations.png")
 
 
-# ============================================================
-# 14. COUNTRY COMPARISON USING RELIABLE LOCATIONS
-# ============================================================
-
+#  COUNTRY COMPARISON USING RELIABLE LOCATIONS
 country_comparison = (
     reliable_locations.groupby("country")
     .agg(
@@ -517,10 +472,7 @@ plt.xlabel("Average Temperature (°C)")
 save_graph("Warmest_Coldest_Country_Comparison.png")
 
 
-# ============================================================
-# 15. OVERALL DATASET FINDINGS
-# ============================================================
-
+# OVERALL DATASET FINDINGS
 print("\n===================================")
 print("GLOBAL WEATHER DATASET - EDA SUMMARY")
 print("===================================")
@@ -545,10 +497,8 @@ print("\nAVERAGE UV INDEX:")
 print(round(df["uv_index"].mean(), 2))
 
 
-# ============================================================
-# 16. EXPORT FINAL ANALYSIS TABLES
-# ============================================================
 
+#  EXPORT FINAL ANALYSIS TABLES
 country_temperature.to_csv(
     PROJECT_FOLDER / "Country_Temperature_Averages.csv"
 )
